@@ -1,5 +1,6 @@
 from model_objects import Offer
 from receipt import Receipt
+from pricing_rules import create_pricing_rule
 
 
 class Teller:
@@ -9,11 +10,15 @@ class Teller:
         self.offers = {}
 
     def add_special_offer(self, offer_type, product, argument):
-        self.offers[product] = Offer(offer_type, product, argument)
+        pricing_rule = create_pricing_rule(offer_type, product, argument)
+        self.offers[product] = Offer(
+            offer_type, product, argument, pricing_rule
+        )
 
     def checks_out_articles_from(self, the_cart):
         receipt = Receipt()
         product_quantities = the_cart.items
+
         for pq in product_quantities:
             p = pq.product
             quantity = pq.quantity
