@@ -112,11 +112,16 @@ Refactoring changes are developed separately and integrated into the `develop` b
 
 ## Changelog
 
-### Unreleased
+### v1.0.0 — December 2026
 
-- Initial Python implementation added to the Group 7 repository.
-- Baseline test execution verified.
-- Refactoring activities are in progress.
+- Introduced Strategy Pattern-based pricing rules.
+- Refactored Teller class using Extract Method.
+- Refactored Receipt calculations using Extract Method.
+- Encapsulated ShoppingCart collections.
+- Added characterization tests for special offers.
+- Integrated all group refactoring contributions into main.
+- Verified all 8 automated tests successfully.
+- Published the official GitHub release v1.0.0.
 
 ## Academic Information
 
