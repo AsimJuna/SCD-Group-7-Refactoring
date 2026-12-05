@@ -112,3 +112,12 @@ def test_five_for_amount_offer_with_six_products():
     assert 50.0 == pytest.approx(receipt.total_price())
     assert len(receipt.discounts) == 1
     assert -10.0 == pytest.approx(receipt.discounts[0].discount_amount)
+
+def test_five_for_amount_offer_with_ten_products():
+    receipt = checkout_with_offer(
+        SpecialOfferType.FIVE_FOR_AMOUNT, 10, 40.0
+    )
+
+    assert 80.0 == pytest.approx(receipt.total_price())
+    assert len(receipt.discounts) == 1
+    assert -20.0 == pytest.approx(receipt.discounts[0].discount_amount)
