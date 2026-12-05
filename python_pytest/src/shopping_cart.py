@@ -1,3 +1,4 @@
+
 import math
 
 from model_objects import ProductQuantity, SpecialOfferType, Discount
@@ -11,14 +12,14 @@ class ShoppingCart:
 
     @property
     def items(self):
-        return self._items
+        return self._items[:]
 
     def add_item(self, product):
         self.add_item_quantity(product, 1.0)
 
     @property
     def product_quantities(self):
-        return self._product_quantities
+        return self._product_quantities.copy()
 
     def add_item_quantity(self, product, quantity):
         self._items.append(ProductQuantity(product, quantity))
