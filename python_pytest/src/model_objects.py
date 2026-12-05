@@ -25,10 +25,11 @@ class SpecialOfferType(Enum):
     FIVE_FOR_AMOUNT = 4
 
 class Offer:
-    def __init__(self, offer_type, product, argument):
+    def __init__(self, offer_type, product, argument, pricing_rule=None):
         self.offer_type = offer_type
         self.product = product
         self.argument = argument
+        self.pricing_rule = pricing_rule
 
 
 class Discount:
