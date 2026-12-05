@@ -13,9 +13,16 @@ class Receipt:
         self._discounts = []
 
     def total_price(self):
+        return self._calculate_items_total() + self._calculate_discounts_total()
+
+    def _calculate_items_total(self):
         total = 0
         for item in self.items:
             total += item.total_price
+        return total
+
+    def _calculate_discounts_total(self):
+        total = 0
         for discount in self.discounts:
             total += discount.discount_amount
         return total
