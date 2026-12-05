@@ -84,3 +84,31 @@ def test_five_for_amount_offer():
     assert 40.0 == pytest.approx(receipt.total_price())
     assert len(receipt.discounts) == 1
     assert -10.0 == pytest.approx(receipt.discounts[0].discount_amount)
+
+    
+def test_three_for_two_offer_with_four_products():
+    receipt = checkout_with_offer(
+        SpecialOfferType.THREE_FOR_TWO, 4, 0
+    )
+
+    assert 30.0 == pytest.approx(receipt.total_price())
+    assert len(receipt.discounts) == 1
+    assert -10.0 == pytest.approx(receipt.discounts[0].discount_amount)
+
+def test_three_for_two_offer_with_six_products():
+    receipt = checkout_with_offer(
+        SpecialOfferType.THREE_FOR_TWO, 6, 0
+    )
+
+    assert 40.0 == pytest.approx(receipt.total_price())
+    assert len(receipt.discounts) == 1
+    assert -20.0 == pytest.approx(receipt.discounts[0].discount_amount)
+
+def test_five_for_amount_offer_with_six_products():
+    receipt = checkout_with_offer(
+        SpecialOfferType.FIVE_FOR_AMOUNT, 6, 40.0
+    )
+
+    assert 50.0 == pytest.approx(receipt.total_price())
+    assert len(receipt.discounts) == 1
+    assert -10.0 == pytest.approx(receipt.discounts[0].discount_amount)
